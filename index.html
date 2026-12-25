@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#12062a;--bg2:#2a0f4f;--gold:#ffd84d;--pink:#ff4fa0;--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.14);--txt:#efe6ff;--script:'Great Vibes','Brush Script MT',cursive;--sans:'Outfit',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--txt);background:radial-gradient(120% 80% at 50% 0,var(--bg2),var(--bg) 70%) fixed;overflow-x:hidden;min-height:100vh}
+body.locked{overflow:hidden}
+#fx{position:fixed;inset:0;z-index:0;pointer-events:none}
+main{position:relative;z-index:1}
+section{padding:70px 18px 40px;text-align:center;max-width:900px;margin:auto}
+h2{font:400 clamp(2.2rem,9vw,3.4rem)/1.1 var(--script);color:var(--gold);text-shadow:0 0 18px rgba(255,216,77,.35)}
+.sub{font-size:.85rem;opacity:.65;margin:8px 0 26px}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.rv{opacity:0;transform:translateY(26px);transition:.8s}.rv.in{opacity:1;transform:none}
+
+/* LOCK */
+#lock{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(120% 80% at 50% 0,#3a1470,#0d0420 75%);transition:opacity .8s,transform .8s}
+#lock.off{opacity:0;transform:scale(1.15);pointer-events:none}
+#lock h1{font:400 2.6rem var(--script);color:var(--gold)}
+#hint{font-size:.9rem;opacity:.8;min-height:1.3em;text-align:center;padding:0 24px}
+#dots{display:flex;gap:16px;margin:6px 0 10px}
+#dots i{width:15px;height:15px;border-radius:50%;border:2px solid var(--gold);transition:.2s}
+#dots i.on{background:var(--gold);box-shadow:0 0 12px var(--gold)}
+#dots.shake{animation:sh .45s}
+@keyframes sh{20%,60%{transform:translateX(-12px)}40%,80%{transform:translateX(12px)}}
+#pad{display:grid;grid-template-columns:repeat(3,74px);gap:14px}
+#pad button{height:74px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:#fff;font:300 1.9rem var(--sans);cursor:pointer;transition:.15s}
+#pad button:active{background:rgba(255,216,77,.35);transform:scale(.93)}
+#pad .e{visibility:hidden}
+#pad .del{font-size:1.2rem}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.ph{width:150px;height:150px;border-radius:50%;border:3px solid var(--gold);box-shadow:0 0 30px rgba(255,216,77,.5);object-fit:cover;background:linear-gradient(135deg,var(--pink),#7a3cff);display:grid;place-items:center;font-size:3rem;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+#hero h1{font:400 clamp(2.8rem,13vw,5rem)/1 var(--script);color:var(--gold);text-shadow:0 0 25px rgba(255,216,77,.4)}
+#hero .to{font:italic 300 1.15rem var(--sans)}
+#hero p{max-width:420px;font-size:.92rem;line-height:1.7;opacity:.8}
+.chip{padding:8px 18px;border-radius:30px;border:1px solid var(--gold);color:var(--gold);font-size:.85rem}
+
+/* CALENDAR */
+#cal{max-width:340px;margin:auto;padding:22px}
+#cal .mo{font:400 1.1rem var(--sans);letter-spacing:.1em;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;font-size:.85rem}
+.grid b{font-weight:300;opacity:.5;font-size:.7rem}
+.grid span{padding:7px 0;border-radius:50%}
+.grid .hit{background:var(--pink);color:#fff;font-weight:600;box-shadow:0 0 14px var(--pink);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 24px var(--pink)}}
+
+/* QUOTES */
+#quotes{max-width:520px;margin:auto;padding:28px 22px;min-height:200px}
+#quotes .i{font-size:1.6rem}
+#quotes p{font:italic 300 1.02rem/1.7 var(--sans);margin:12px 0;transition:opacity .4s}
+#quotes small{color:var(--pink);font-size:.8rem}
+#qd{display:flex;gap:8px;justify-content:center;margin-top:16px}
+#qd i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer}
+#qd i.on{background:var(--gold)}
+
+/* SCROLLERS */
+.hs{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 6vw 24px;margin:0 -18px;scrollbar-width:none}
+.hs::-webkit-scrollbar{display:none}
+.pol{flex:0 0 170px;scroll-snap-align:center;background:#fff;color:#333;padding:10px 10px 14px;border-radius:6px;transform:rotate(-2deg);box-shadow:0 10px 30px #0008;cursor:pointer;transition:.3s}
+.pol:nth-child(even){transform:rotate(2deg)}
+.pol:active{transform:scale(1.05)}
+.pol .im{height:200px;background:linear-gradient(135deg,#ff8fc4,#8a5cff);display:grid;place-items:center;font-size:2.5rem;overflow:hidden}
+.pol img{width:100%;height:100%;object-fit:cover}
+.pol em{display:block;margin-top:10px;font:400 1.15rem var(--script)}
+
+/* WHY */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left}
+.cards div{padding:14px;font-size:.82rem;line-height:1.5;display:flex;gap:10px;align-items:flex-start}
+.cards b{font-size:1.4rem}
+@media(max-width:420px){.cards{grid-template-columns:1fr}}
+.tags{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.tags span{padding:8px 16px;border-radius:30px;font-size:.85rem;cursor:default;transition:.2s}
+.tags span:active{background:var(--pink)}
+
+/* STORY */
+.st{flex:0 0 220px;scroll-snap-align:center;padding:18px;text-align:left}
+.st h3{font:400 1.4rem var(--script);color:var(--gold);margin:6px 0}
+.st p{font-size:.82rem;line-height:1.6;opacity:.85}
+.st b{font-size:1.6rem}
+
+/* GIFT */
+#gift{font-size:5.5rem;cursor:pointer;display:inline-block;animation:bob 2s infinite;background:none;border:0;filter:drop-shadow(0 0 20px var(--pink))}
+#gift.open{animation:none;transform:scale(1.2) rotate(-8deg)}
+@keyframes bob{50%{transform:translateY(-10px)}}
+#giftmsg{max-height:0;overflow:hidden;opacity:0;transition:.8s;max-width:480px;margin:0 auto;padding:0 22px;font-size:.95rem;line-height:1.8}
+#giftmsg.show{max-height:400px;opacity:1;padding:22px;margin-top:20px}
+
+/* PROMISES */
+.prom{display:grid;grid-template-columns:1fr 1fr;gap:14px;perspective:900px}
+.fc{height:130px;cursor:pointer}
+.fc>div{position:relative;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d}
+.fc.f>div{transform:rotateY(180deg)}
+.fc u{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px;font-size:.78rem;line-height:1.5;text-decoration:none;border-radius:20px;border:1px solid var(--line);background:var(--glass)}
+.fc u:last-child{transform:rotateY(180deg);background:rgba(255,79,160,.18)}
+.fc u b{font-size:1.8rem}
+
+/* LETTER */
+#env{width:200px;height:130px;margin:auto;background:linear-gradient(#e8d7a8,#c9b077);border-radius:8px;display:grid;place-items:center;cursor:pointer;color:#6b4a1c;font:400 1.5rem var(--script);box-shadow:0 10px 30px #0008;transition:.4s}
+#paper{max-height:0;overflow:hidden;opacity:0;transition:max-height 1.4s,opacity .8s;background:linear-gradient(#f1e3bd,#d9c38a);color:#3b2a14;text-align:left;border-radius:10px;max-width:520px;margin:0 auto;padding:0 24px;font-size:.92rem;line-height:1.85}
+#paper.show{max-height:2400px;opacity:1;padding:26px 24px;margin-top:20px}
+#paper p{margin-bottom:14px}#paper .r{color:#c0173d;font-weight:600}
+
+/* WISH */
+#cake{font-size:6rem;cursor:pointer;background:none;border:0;display:block;margin:10px auto;filter:drop-shadow(0 0 18px var(--pink))}
+#wishmsg{max-width:420px;margin:24px auto 0;padding:24px;display:none}
+#wishmsg.show{display:block;animation:pop .8s}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+#wishmsg h3{font:400 2.1rem var(--script);color:var(--gold);margin-top:8px}
+.btn{margin-top:14px;padding:14px 26px;border:0;border-radius:40px;background:linear-gradient(90deg,var(--gold),var(--pink));color:#2a0f4f;font:600 .95rem var(--sans);cursor:pointer}
+footer{padding:30px 0 90px;font-size:.78rem;opacity:.55}
+
+/* MUSIC + LIGHTBOX */
+#mus{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(30,10,60,.7);color:#fff;font-size:1.3rem;display:none}
+#mus.spin{animation:rot 4s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+#lb{position:fixed;inset:0;z-index:60;background:#000d;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+#lb.on{display:flex}
+#lb .im{width:min(88vw,420px);height:min(60vh,520px);border-radius:8px;background:linear-gradient(135deg,#ff8fc4,#8a5cff);display:grid;place-items:center;font-size:4rem;overflow:hidden}
+#lb img{width:100%;height:100%;object-fit:contain}
+#lb em{font:400 1.5rem var(--script);color:var(--gold)}
+#lb .nav{display:flex;gap:26px;align-items:center}
+#lb button{background:var(--glass);border:1px solid var(--line);color:#fff;width:46px;height:46px;border-radius:50%;font-size:1.2rem}
+#q{font-size:1.15rem;text-align:center;padding:0 26px;line-height:1.5;max-width:360px}
+#ans{width:min(80vw,300px);padding:14px 18px;border-radius:30px;border:1px solid var(--gold);background:var(--glass);color:#fff;font:400 1.1rem var(--sans);text-align:center;outline:none}
+#ans.shake{animation:sh .45s;border-color:#ff5c7a}
+#toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);z-index:70;background:#000c;color:#fff;padding:10px 16px;border-radius:14px;font-size:.8rem;text-align:center;max-width:86vw;display:none}
+.qn{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:16px}
+.qn button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:#fff;font-size:1.2rem}
+.qn #qd{margin:0}
+.why{display:grid;gap:14px}
+.wc{position:relative;padding:16px 70px 16px 16px;text-align:right;border-radius:22px;overflow:hidden;cursor:pointer;background:linear-gradient(120deg,rgba(255,79,160,.25),rgba(138,92,255,.2));border:1px solid rgba(255,79,160,.5);font-size:.9rem;line-height:1.5;animation:wob 4s ease-in-out infinite;user-select:none}
+.wc:nth-child(odd){text-align:left;padding:16px 16px 16px 70px}
+.wc:nth-child(even){animation-delay:-2s}
+.wc b{position:absolute;right:14px;top:50%;font-size:2rem;transform:translateY(-50%);animation:beat 1.2s infinite}
+.wc:nth-child(odd) b{right:auto;left:14px}
+.wc::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);animation:shine 3.5s infinite}
+.wc.done{border-color:var(--gold);box-shadow:0 0 22px rgba(255,216,77,.45)}
+.wc.pop{animation:popc .5s}
+@keyframes beat{50%{transform:translateY(-50%) scale(1.35)}}
+@keyframes wob{50%{transform:translateY(-4px) rotate(.6deg)}}
+@keyframes shine{to{left:130%}}
+@keyframes popc{40%{transform:scale(1.07) rotate(-2deg)}}
+.fl{position:fixed;pointer-events:none;z-index:30;animation:flo 1.3s ease-out forwards}
+@keyframes flo{to{transform:translate(var(--dx),var(--dy)) rotate(50deg) scale(.4);opacity:0}}
+#tags{display:flex;flex-wrap:wrap;gap:16px 10px;justify-content:center;padding:10px 0}
+.tg{padding:11px 20px;border-radius:30px;font:600 .95rem var(--sans);color:#fff;cursor:pointer;border:0;background:linear-gradient(135deg,var(--c),#8a5cff);box-shadow:0 0 18px var(--c);animation:fl2 3s ease-in-out infinite}
+.tg:active{transform:scale(1.35)}
+.tg.used{opacity:.6;box-shadow:none;text-decoration:line-through wavy rgba(255,255,255,.6)}
+@keyframes fl2{50%{transform:translateY(-9px) rotate(var(--r))}}
+#tagmsg{font:400 1.9rem/1.3 var(--script);color:var(--gold);min-height:3.6em;margin-top:20px;padding:0 10px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#why{grid-template-columns:1fr 1fr;perspective:900px}
+#why .fc{height:175px;border:0;background:none;padding:0;cursor:pointer;color:#fff;font-family:var(--sans)}
+.fc i{display:block;position:relative;height:100%;font-style:normal;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.5,.5,1)}
+.fc.on i{transform:rotateY(180deg)}
+.fc u{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:22px;text-decoration:none;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid rgba(255,79,160,.6)}
+.fc .f{background:linear-gradient(145deg,#ff4fa0,#6d2fd6)}
+.fc .f b{font-size:2.6rem;animation:beat 1.2s infinite}
+.fc .k{transform:rotateY(180deg);background:linear-gradient(145deg,#b3125f,#4b1a99);color:#fff;-webkit-text-fill-color:#fff;font-size:.9rem;font-weight:600;line-height:1.35}
+.fc .k em{font:400 1.3rem var(--script);color:#ffd84d;-webkit-text-fill-color:#ffd84d}
+#heart{display:block;width:170px;margin:0 auto 16px}
+#heart rect{transition:y .7s cubic-bezier(.3,1.4,.5,1)}
+#heart text{font:700 22px var(--sans);fill:#fff}
+.tg.used{text-decoration:none}
+#wh{position:relative;text-align:center;padding:24px 12px}
+#wheel{width:270px;height:270px;margin:0 auto;border-radius:50%;border:6px solid var(--gold);background:conic-gradient(#ff4fa0 0 60deg,#7b3ff2 0 120deg,#ff7a45 0 180deg,#d61f74 0 240deg,#2f8fe8 0 300deg,#a832c4 0);position:relative;transition:transform 4s cubic-bezier(.15,.8,.2,1)}
+#wheel span{position:absolute;left:50%;top:50%;font-size:2.3rem;margin:-24px 0 0 -24px;width:48px;height:48px;transform:rotate(var(--a)) translateY(-86px)}
+#pin{font-size:2rem;color:var(--gold);line-height:1;margin-bottom:-12px;position:relative;z-index:2}
+#spin{margin-top:18px;padding:14px 34px;border:0;border-radius:30px;background:var(--pink);color:#fff;font:700 1.05rem var(--sans);cursor:pointer}
+#spin:disabled{opacity:.6}
+#prize{min-height:3.4em;margin-top:14px;color:#fff;font-weight:600}
+</style>
+</head>
+<body class="locked">
+
+<canvas id="fx"></canvas>
+
+<!-- 🔒 PIN LOCK -->
+<div id="lock">
+  <h1>For You 💌</h1>
+  <p id="q"></p>
+  <div id="dots"></div>
+  <div id="hint"></div>
+  <div id="pad"></div>
+</div>
+
+<button id="mus" aria-label="Music">🎵</button>
+<audio id="aud" src="music.mp3" loop preload="auto"></audio>
+
+<main>
+  <section id="hero">
+    <div class="ph" id="heroPh">💖</div>
+    <h1 id="heroTitle"></h1>
+    <div class="to" id="heroTo"></div>
+    <p id="heroText"></p>
+    <div class="chip" id="heroDate"></div>
+  </section>
+
+  <section class="rv"><h2>The Special Day 💛</h2><p class="sub"></p><div id="cal" class="glass"></div></section>
+  <section class="rv"><h2>Words from the Heart 💛</h2><p class="sub"></p><div id="quotes" class="glass"></div></section>
+  <section class="rv"><h2>Beautiful Moments 📁</h2><p class="sub">Swipe to explore · tap a photo</p><div class="hs" id="gal"></div></section>
+  <section class="rv"><h2>Why I'm Crazy About You 😍</h2><p class="sub" id="whyc"></p><div class="why" id="why"></div></section>
+  <section class="rv"><h2>What Makes You Irresistible 💛</h2><p class="sub" id="tagc"></p><div id="tags"></div><div id="tagmsg"></div></section>
+  <section class="rv"><h2>Love Spin Wheel 🎡</h2><p class="sub">3 spins, jo nikle woh mujh par udhaar 😘</p><div id="wh" class="glass"><div id="pin">▼</div><div id="wheel"></div><button id="spin">Ghumao (3)</button><div id="prize" aria-live="polite"></div></div></section>
+  <section class="rv"><h2>Our Love Story 💛</h2><p class="sub">Swipe →</p><div class="hs" id="story"></div></section>
+  <section class="rv"><h2>A Gift for You 🎁</h2><p class="sub">Tap the gift box to unwrap your surprise ❤️</p><button id="gift">🎁</button><div id="giftmsg" class="glass"></div></section>
+  <section class="rv"><h2>My Promises to You 💍</h2><p class="sub">Tap each card to see my promise</p><div class="prom" id="prom"></div></section>
+  <section class="rv"><h2>A Letter for You… 💌</h2><p class="sub">Read this when you're alone. This one is only for you ✨</p><div id="env">A Personal Letter</div><div id="paper"></div></section>
+  <section class="rv"><h2>Make a Wish! 🌟</h2><p class="sub">Close your eyes, take a deep breath, and make a wish…<br>Tap the cake to blow the candles</p><button id="cake">🎂</button><button class="btn" id="wishBtn" style="display:none">🎉 Happy Birthday!</button><div id="wishmsg" class="glass"></div></section>
+  <footer>Made with all my love 💖</footer>
+</main>
+
+<div id="toast"></div>
+<div id="lb"><div class="im" id="lbIm"></div><em id="lbCap"></em><div class="nav"><button id="lbP">‹</button><button id="lbX">✕</button><button id="lbN">›</button></div></div>
+
+<script>
+/* ============================================================
+   ✏️ EDIT HERE — sirf yeh CONFIG badlo, baqi code mat chhedo
+   ============================================================ */
+const CONFIG = {
+  pin: "6464",                         // 4-digit PIN (example: "mimi" ko phone keypad par dabao = 6464)
+  question: "Apna 4-digit PIN daalo 🔒", // lock screen ka title
+  hints: [                             // har galat try par agla hint aata hai (pehle indirect, aakhri me asli baat)
+    "Hint 1: Yeh PIN sirf humein pata hai 😉",
+    "Hint 2: Isme 4 digits hain, aur tumhe yeh zaroor yaad hoga 💭",
+    "Hint 3: Yeh meri tumhari zindagi ki ek khaas cheez se juda hai 💞",
+    "Last hint: Main tumhe kis nickname se bulata hoon? Uske letters ko phone keypad par dabao 🥰"
+  ],
+  name: "Mimi",                   // uska naam
+  from: "Moazzam",                  // tumhara naam
+  date: "2026-12-27",                 // birthday (YYYY-MM-DD) — calendar isi se banega
+  heroPhoto: "photos/1.JPG",        // main photo (circle)
+  toLine: "To the most beautiful girl in my world 💗",
+  heroText: "Today is all about celebrating YOU — the love of my life, the reason for my smile, and the most amazing person anyone could ever ask for. You make my world magical. ✨",
+  quotes: [
+    ["Falling in love with you was the most effortless thing I've ever done. Staying in love with you? Even easier.", "Your Person 💕", "🌹"],
+    ["You're not just my girlfriend — you're my best friend, my comfort zone, and the reason I smile.", "Forever Yours 💫", "✨"],
+    ["Every love song makes sense now. Every romantic movie feels real. Because I have you.", "With All My Heart 💖", "🎶"],
+    ["I didn't know what love felt like until you smiled at me. That smile changed my story.", "Hopelessly in Love 😍", "💘"]
+  ],
+  photos: [                            // photos/ folder me daalo
+    ["photos/2.JPG", "That gorgeous smile 😍"],
+    ["photos/3.JPG", "Stunning as always ✨"],
+    ["photos/4.JPG", "My queen 👑"],
+    ["photos/5.JPG", "The love of my life 💗"]
+  ],
+  why: [
+    ["😍", "Your smile makes my heart skip a beat every single time"],
+    ["😊", "The way you blush when I say something sweet"],
+    ["💋", "Your voice — I could listen to you talk forever"],
+    ["🌷", "How you make even ordinary moments feel magical"],
+    ["💗", "The way you care for me when nobody else does"],
+    ["🦋", "Those butterflies I still get when I see your name on my phone"],
+    ["🌙", "Our late night talks that make me fall deeper for you"],
+    ["✨", "Your beauty — inside and out — takes my breath away"]
+  ],
+  tagLines: ["{tag}… haan, bilkul tum ho! 😍", "Tum {tag} ho, aur yeh sirf shuruaat hai 💘", "{tag}? Tum toh isse bhi zyada ho 🔥", "Meri taraf se 100/100 — {tag} 💯"],
+  tags: ["Gorgeous","Loving","Mesmerizing","Irresistible","Dreamy","Precious","Hot","Enchanting","Adorable","My Queen","Kissable","Magical"],
+  story: [
+    ["💬", "First Conversations", "We started talking, and every conversation felt like magic. I'd wait for your texts and smile at my phone like an idiot."],
+    ["🦋", "Butterflies Everywhere", "Every time you laughed at me — butterflies. I knew I was falling for you, and I didn't want to stop."],
+    ["💞", "Falling in Love", "It wasn't sudden. It was slow, beautiful, and completely inevitable."],
+    ["💑", "Us — Official", "The day you said yes was the happiest day of my life. My heart, my girl, my everything."],
+    ["🌍", "Forever Starts Here", "Those late-night conversations brought us closer than anything ever could."]
+  ],
+  giftMsg: "My gift to you is my heart — it's always been yours. I promise to love you, protect you, and make you smile every single day. You're my forever. I love you. 💗",
+  promises: [
+    ["😊", "Happiness", "I promise to always protect your heart, your peace, and your happiness."],
+    ["💛", "Loyalty", "I promise to always be honest, faithful, and by your side."],
+    ["🔥", "Passion", "I promise to keep the spark alive every single day."],
+    ["♾️", "Forever", "I promise to choose you, today, tomorrow, and always."]
+  ],
+  letter: [
+    "Dear {name} 💗,",
+    "I don't even know where to start. How do you tell someone that they mean the whole world to you? I guess I'll just try.",
+    "<span class='r'>You are the most beautiful thing that has ever happened to me.</span> Not just beautiful on the outside — but beautiful in the way you love, the way you care, the way you make everything around you feel warm and safe.",
+    "You're not just my love, {name}. <span class='r'>You're my best friend, my soulmate, my entire heart.</span> I don't know what the future holds, but I know one thing for sure — I want YOU in every chapter of it.",
+    "<span class='r'>Happy Birthday, my love! 🎂</span>",
+    "May this year bring you everything your heart desires. May every wish be granted, and may you always know how deeply, madly, completely loved you are.",
+    "<span class='r'>I love you more than words could ever say.</span> Today, tomorrow, and every day after that. Forever and always. 💞",
+    "— {Moazu}"
+  ],
+  wishText: "May all your wishes come true! 🎂",
+  musicVolume: 0.7
+};
+/* ============================================================ */
+
+const $ = s => document.querySelector(s), esc = s => s.replace(/{name}/g, CONFIG.name).replace(/{from}/g, CONFIG.from);
+const aud = $('#aud'), mus = $('#mus');
+
+/* ---------- Background: stars + floating hearts ---------- */
+const cv = $('#fx'), cx = cv.getContext('2d'); let W, H, stars = [], hearts = [], conf = [];
+function size(){ W = cv.width = innerWidth; H = cv.height = innerHeight; stars = Array.from({length: 90}, () => ({x: Math.random()*W, y: Math.random()*H, r: Math.random()*1.5+.3, t: Math.random()*6})); }
+addEventListener('resize', size); size();
+setInterval(() => { if (hearts.length < 14) hearts.push({x: Math.random()*W, y: H+20, s: 10+Math.random()*14, v: .4+Math.random()*.7, c: Math.random()<.5?'💗':'💜', a: Math.random()*6}); }, 900);
+function confetti(n = 120, x = W/2, y = H/2){ const cols = ['#ffd84d','#ff4fa0','#8a5cff','#fff','#5cd6ff']; for (let i=0;i<n;i++) conf.push({x, y, vx:(Math.random()-.5)*12, vy:-Math.random()*13-3, s:4+Math.random()*5, c:cols[i%5], l:140+Math.random()*60, rot:Math.random()*6}); }
+(function loop(t = 0){
+  cx.clearRect(0, 0, W, H);
+  stars.forEach(s => { cx.globalAlpha = .4 + .6*Math.abs(Math.sin(t/1200 + s.t)); cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 7); cx.fill(); });
+  cx.globalAlpha = .35; hearts.forEach(h => { h.y -= h.v; h.x += Math.sin(h.y/40 + h.a)*.5; cx.font = h.s + 'px serif'; cx.fillText(h.c, h.x, h.y); }); hearts = hearts.filter(h => h.y > -30);
+  cx.globalAlpha = 1; conf.forEach(p => { p.vy += .35; p.x += p.vx; p.y += p.vy; p.l--; p.rot += .2; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.rot); cx.fillStyle = p.c; cx.fillRect(-p.s/2, -p.s/2, p.s, p.s*.6); cx.restore(); }); conf = conf.filter(p => p.l > 0 && p.y < H+20);
+  requestAnimationFrame(loop);
+})();
+
+/* ---------- LOCK (4-digit PIN) + MUSIC ---------- */
+let entered = '', tries = 0, wantMusic = false, userPaused = false;
+const dots = $('#dots'), hint = $('#hint'), pad = $('#pad'), toast = $('#toast');
+$('#q').textContent = CONFIG.question; hint.textContent = 'Galat PIN par hints milte jayenge 😉';
+dots.innerHTML = '<i></i>'.repeat(CONFIG.pin.length);
+['1','2','3','4','5','6','7','8','9','','0','⌫'].forEach(k => { const b = document.createElement('button'); b.textContent = k; if (!k) b.className = 'e'; if (k === '⌫') b.className = 'del'; b.onclick = () => press(k); pad.appendChild(b); });
+function say(t){ toast.textContent = t; toast.style.display = 'block'; setTimeout(() => toast.style.display = 'none', 5000); }
+function startMusic(){ wantMusic = true; aud.volume = CONFIG.musicVolume; const p = aud.play();
+  if (p) p.then(() => { mus.classList.add('spin'); mus.textContent = '🎵'; }).catch(() => say('Music start nahi hua — screen par ek baar tap karo 🎵')); }
+aud.addEventListener('error', () => say('music.mp3 nahi mila ❌ — usse index.html ke sath same folder me rakho'));
+document.addEventListener('pointerdown', () => { if (wantMusic && !userPaused && aud.paused) startMusic(); });
+function press(k){
+  if (k === '⌫') entered = entered.slice(0, -1); else if (entered.length < CONFIG.pin.length) entered += k;
+  [...dots.children].forEach((d, i) => d.classList.toggle('on', i < entered.length));
+  if (navigator.vibrate) navigator.vibrate(10);
+  if (entered.length < CONFIG.pin.length) return;
+  if (entered === CONFIG.pin) { startMusic(); setTimeout(unlock, 250); return; }   // play() tap ke andar hi — phone par bhi chale
+  tries++; dots.classList.add('shake'); if (navigator.vibrate) navigator.vibrate(200);
+  hint.textContent = CONFIG.hints[Math.min(tries, CONFIG.hints.length) - 1];
+  setTimeout(() => { dots.classList.remove('shake'); entered = ''; [...dots.children].forEach(d => d.classList.remove('on')); }, 500);
+}
+function unlock(){
+  $('#lock').classList.add('off'); document.body.classList.remove('locked'); mus.style.display = 'block';
+  confetti(150, W/2, H/2); setTimeout(() => { scrollTo(0, 0); observe(); }, 50);
+}
+mus.onclick = () => { if (aud.paused) { userPaused = false; aud.play(); mus.classList.add('spin'); mus.textContent = '🎵'; } else { userPaused = true; aud.pause(); mus.classList.remove('spin'); mus.textContent = '🔇'; } };
+document.addEventListener('visibilitychange', () => { if (document.hidden) aud.pause(); else if (mus.classList.contains('spin')) aud.play(); });
+
+/* ---------- Build content ---------- */
+const d = new Date(CONFIG.date + 'T00:00:00');
+const img = (src, fb) => `<img src="${src}" alt="" onerror="this.remove()">${fb}`;
+$('#heroPh').innerHTML = img(CONFIG.heroPhoto, '');
+$('#heroPh').style.position = 'relative'; $('#heroPh').insertAdjacentHTML('beforeend', '');
+$('#heroTitle').textContent = `Happy Birthday ${CONFIG.name}! 🎂`;
+$('#heroTo').textContent = CONFIG.toLine; $('#heroText').textContent = CONFIG.heroText;
+$('#heroDate').textContent = '📅 ' + d.toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'});
+
+(function cal(){
+  const y = d.getFullYear(), m = d.getMonth(), first = (new Date(y, m, 1).getDay() + 6) % 7, days = new Date(y, m+1, 0).getDate();
+  let h = `<div class="mo">♡ ${d.toLocaleString('en', {month:'long'}).toUpperCase()} ${y} ♡</div><div class="grid">` + ['Mo','Tu','We','Th','Fr','Sa','Su'].map(x => `<b>${x}</b>`).join('') + '<span></span>'.repeat(first);
+  for (let i = 1; i <= days; i++) h += `<span class="${i === d.getDate() ? 'hit' : ''}">${i}</span>`;
+  $('#cal').innerHTML = h + `</div><p style="margin-top:16px;font:400 1.7rem var(--script);color:var(--gold)">Happy Birthday ${CONFIG.name}</p>`;
+})();
+
+let qi = 0; const qb = $('#quotes');
+qb.innerHTML = '<div class="i"></div><p></p><small></small><div class="qn"><button id="qp">‹</button><div id="qd"></div><button id="qx">›</button></div>';
+$('#qd').innerHTML = CONFIG.quotes.map((_, i) => `<i data-i="${i}"></i>`).join('');
+function showQ(i){ qi = i; const q = CONFIG.quotes[i], p = qb.querySelector('p'); p.style.opacity = 0;
+  setTimeout(() => { qb.querySelector('.i').textContent = q[2]; p.textContent = '“' + q[0] + '”'; qb.querySelector('small').textContent = '— ' + q[1]; p.style.opacity = 1; }, 300);
+  [...$('#qd').children].forEach((x, j) => x.classList.toggle('on', j === i)); }
+const nq = k => showQ((qi + k + CONFIG.quotes.length) % CONFIG.quotes.length);
+$('#qp').onclick = () => nq(-1); $('#qx').onclick = () => nq(1);
+$('#qd').onclick = e => { if (e.target.dataset.i) showQ(+e.target.dataset.i); };
+let tx = 0; qb.ontouchstart = e => tx = e.touches[0].clientX; qb.ontouchend = e => { const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) nq(dx < 0 ? 1 : -1); };
+showQ(0);
+
+$('#gal').innerHTML = CONFIG.photos.map((p, i) => `<div class="pol" data-i="${i}"><div class="im">${img(p[0], '📸')}</div><em>${p[1]}</em></div>`).join('');
+function burst(list, x, y, n = 12){ for (let i = 0; i < n; i++) { const s = document.createElement('span'); s.className = 'fl'; s.textContent = list[i % list.length];
+  s.style.cssText = `left:${x}px;top:${y}px;--dx:${(Math.random()-.5)*260}px;--dy:${-70-Math.random()*190}px;font-size:${16+Math.random()*18}px`; document.body.appendChild(s); setTimeout(() => s.remove(), 1300); } }
+const W_ = CONFIG.why.length; let wDone = new Set();
+$('#whyc').textContent = `Har reason par tap karo 💗 (0/${W_})`;
+$('#why').innerHTML = CONFIG.why.map((w, i) => `<div class="wc" data-i="${i}"><b>${w[0]}</b>${w[1]}</div>`).join('');
+$('#why').onclick = e => { const c = e.target.closest('.wc'); if (!c) return; burst([c.querySelector('b').textContent, '💖', '✨', '💘'], e.clientX, e.clientY);
+  c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop', 'done'); if (navigator.vibrate) navigator.vibrate(25); wDone.add(c.dataset.i);
+  $('#whyc').textContent = wDone.size === W_ ? 'Aur hazaaron reasons baaki hain… tum meri kamzori ho 💞' : `Har reason par tap karo 💗 (${wDone.size}/${W_})`;
+  if (wDone.size === W_) { confetti(180, W/2, H/2); wDone.add('x'); } };
+const T_ = CONFIG.tags.length, pal = ['#ff4fa0','#ffb02e','#2ec4ff','#ff6a3d','#b05cff','#2ee6a6']; let tDone = new Set(), tl = 0;
+$('#tagc').textContent = `Tags par tap karo ✨ (0/${T_})`;
+$('#tags').innerHTML = CONFIG.tags.map((t, i) => `<button class="tg" data-i="${i}" style="--c:${pal[i % 6]};--r:${(Math.random()*8-4).toFixed(1)}deg;animation-delay:-${(Math.random()*3).toFixed(1)}s;font-size:${.85 + Math.random()*.35}rem">${t}</button>`).join('');
+$('#tags').onclick = e => { const b = e.target.closest('.tg'); if (!b) return; b.classList.add('used'); tDone.add(b.dataset.i);
+  burst(['💖','✨','🔥','😍','💋','🌟'], e.clientX, e.clientY, 14); if (navigator.vibrate) navigator.vibrate(25);
+  $('#tagmsg').textContent = CONFIG.tagLines[tl++ % CONFIG.tagLines.length].replace('{tag}', b.textContent);
+  $('#tagc').textContent = `Tags par tap karo ✨ (${tDone.size}/${T_})`;
+  if (tDone.size === T_) { $('#tagmsg').textContent = 'Sab tags tumhare hi hain 👑💗'; confetti(200, W/2, H/2); tDone.add('x'); } };
+$('#story').innerHTML = CONFIG.story.map(s => `<div class="st glass"><b>${s[0]}</b><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
+$('#giftmsg').textContent = CONFIG.giftMsg;
+$('#prom').innerHTML = CONFIG.promises.map(p => `<div class="fc"><div><u><b>${p[0]}</b>${p[1]}</u><u>${p[2]}</u></div></div>`).join('');
+$('#paper').innerHTML = CONFIG.letter.map(l => `<p>${esc(l)}</p>`).join('');
+$('#wishmsg').innerHTML = `<div>✨ 🌟 ✨</div><p>${CONFIG.wishText}</p><h3>Happy Birthday ${CONFIG.name}! 🎂</h3><div style="margin-top:10px">💗 🎶 💗</div>`;
+
+/* ---------- Interactions ---------- */
+$('#gift').onclick = e => { e.target.classList.add('open'); $('#giftmsg').classList.add('show'); const r = e.target.getBoundingClientRect(); confetti(160, r.left + r.width/2, r.top); };
+document.querySelectorAll('.fc').forEach(c => c.onclick = () => c.classList.toggle('f'));
+$('#env').onclick = () => { $('#paper').classList.toggle('show'); $('#env').style.transform = $('#paper').classList.contains('show') ? 'scale(.9)' : ''; };
+let lit = true;
+$('#cake').onclick = e => {
+  if (lit) { lit = false; e.target.textContent = '🎂'; e.target.style.filter = 'none'; $('#wishBtn').style.display = 'inline-block'; confetti(100, W/2, H/2); }
+};
+$('#wishBtn').onclick = () => { $('#wishmsg').classList.add('show'); confetti(220, W/2, H*.6); $('#wishmsg').scrollIntoView({behavior: 'smooth', block: 'center'}); };
+
+/* Lightbox */
+let li = 0;
+function lb(i){ li = (i + CONFIG.photos.length) % CONFIG.photos.length; const p = CONFIG.photos[li]; $('#lbIm').innerHTML = img(p[0], '📸'); $('#lbCap').textContent = p[1]; $('#lb').classList.add('on'); }
+$('#gal').onclick = e => { const p = e.target.closest('.pol'); if (p) lb(+p.dataset.i); };
+$('#lbX').onclick = () => $('#lb').classList.remove('on'); $('#lbP').onclick = () => lb(li - 1); $('#lbN').onclick = () => lb(li + 1);
+
+/* Scroll reveal */
+function observe(){ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }), {threshold: .15}); document.querySelectorAll('.rv').forEach(s => io.observe(s)); }
+</script>
+
+<script>
+{
+const extra=["Isi liye har din tum par dil haar jata hoon","Tumhari yeh ada meri favourite hai","Bas bolti raho, main sunta rahoon","Tum saath ho toh sab khaas hai","Yeh care main kabhi nahi bhoolunga","Aaj bhi pehli baar jaisa lagta hai","Neend qurban, tum se baatein pehle","MashaAllah, nazar na lage"];
+$('#why').innerHTML=CONFIG.why.map((w,i)=>`<button class="fc" data-i="${i}"><i><u class="f"><b>${w[0]}</b>Raaz #${i+1}<small>tap karo</small></u><u class="k">${esc(w[1])}<em>${extra[i%extra.length]}</em></u></i></button>`).join('');
+$('#why').onclick=e=>{const c=e.target.closest('.fc');if(!c)return;if(c.classList.toggle('on')){burst(['💖','✨','💘'],e.clientX,e.clientY);wDone.add(c.dataset.i);if(navigator.vibrate)navigator.vibrate(25)}
+$('#whyc').textContent=wDone.size>=W_?'Aur hazaaron raaz baaki hain… 💞':`Har card palto 💗 (${Math.min(wDone.size,W_)}/${W_})`};
+$('#whyc').textContent=`Har card palto 💗 (0/${W_})`;
+
+$('#tags').insertAdjacentHTML('beforebegin','<svg id="heart" viewBox="0 0 100 90" role="img" aria-label="Love meter"><defs><clipPath id="hc"><path d="M50 86C20 64 4 48 4 28C4 14 15 4 28 4C38 4 46 10 50 18C54 10 62 4 72 4C85 4 96 14 96 28C96 48 80 64 50 86Z"/></clipPath></defs><g clip-path="url(#hc)"><rect width="100" height="90" fill="#ffffff22"/><rect id="liq" y="90" width="100" height="90" fill="#ff2f86"/></g><text id="pc" x="50" y="44" text-anchor="middle">0%</text></svg>');
+const fill=$('#tags').onclick;
+$('#tags').onclick=e=>{fill(e);const n=Math.min(tDone.size,T_)/T_;$('#liq').setAttribute('y',90-90*n);$('#pc').textContent=Math.round(n*100)+'%'};
+$('#tagc').textContent='Har tag se mera dil bharta hai, tap karo ✨';
+
+const P=[['🤗','Ek lambi wali jhappi'],['🍕','Tumhari pasand ka dinner'],['🚗','Raat ki long drive'],['🛍️','Shopping, bill mera'],['💆','Sar ki maalish'],['👑','Ek din tumhara har hukm manunga']];
+const R=$('#wheel'),B=$('#spin'),O=$('#prize');let spins=3,rot=0,won=[];
+R.innerHTML=P.map((p,i)=>`<span style="--a:${i*60+30}deg">${p[0]}</span>`).join('');
+B.onclick=()=>{B.disabled=true;spins--;O.textContent='Ghoom raha hai… 🤞';
+const free=P.map((p,i)=>i).filter(i=>!won.includes(i)),k=free[Math.random()*free.length|0];won.push(k);
+rot+=1800+((330-k*60-rot%360)+360)%360;R.style.transform=`rotate(${rot}deg)`;
+setTimeout(()=>{O.textContent=`${P[k][0]} ${P[k][1]}!`;confetti(120,W/2,H/2);
+if(spins){B.disabled=false;B.textContent=`Ghumao (${spins})`}else{B.textContent='Screenshot bhejo 📸';O.textContent='Tumhare inaam: '+won.map(i=>P[i][0]+' '+P[i][1]).join(', ')}},4100)};
+}
+</script>
+</body>
+</html>
